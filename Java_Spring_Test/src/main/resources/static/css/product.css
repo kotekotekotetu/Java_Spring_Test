@@ -1,0 +1,263 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN',
+                 'Hiragino Sans', Meiryo, sans-serif;
+    background-color: #f5f5f5;
+    padding: 20px;
+}
+
+.product-container {
+    display: flex;
+    gap: 20px;
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    margin-bottom: 30px;
+}
+
+.product-image {
+    flex: 0 0 450px;
+}
+
+.product-image img {
+    width: 100%;
+    height: auto;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.product-info {
+    flex: 1;
+    padding: 0 20px;
+}
+
+.product-info p {
+    margin-bottom: 15px;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.product-info .label {
+    color: #666;
+    font-weight: normal;
+}
+
+.product-info .value {
+    color: #333;
+    font-weight: 600;
+}
+
+.price-large {
+    font-size: 24px;
+    color: #B12704;
+    font-weight: bold;
+}
+
+.purchase-sidebar {
+    flex: 0 0 280px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    background-color: #f9f9f9;
+    height: fit-content;
+    position: sticky;
+    top: 20px;
+}
+
+.cart-btn {
+    width: 100%;
+    background-color: #007bff;
+    color: #ffffff;
+    border: none;
+    padding: 12px;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-bottom: 10px;
+    transition: background-color 0.3s;
+}
+
+.cart-btn:hover {
+    background-color: #0056b3;
+}
+
+button:disabled {
+    background-color: #cccccc;
+    color: #666666;
+    cursor: not-allowed;
+}
+
+.quantity-selector {
+    margin-bottom: 15px;
+}
+
+.quantity-selector label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #333;
+}
+
+.quantity-selector select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.sold-out-area {
+    text-align: center;
+}
+
+.sold-out-text {
+    color: #dc3545;
+    font-weight: bold;
+    margin-bottom: 12px;
+    font-size: 15px;
+}
+
+.sidebar-info {
+    border-top: 1px solid #ddd;
+    padding-top: 15px;
+}
+
+.sidebar-info p {
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.stock-status {
+    color: #2e8b57;
+    font-weight: bold;
+}
+
+.stock-low {
+    color: #ff8c00;
+    font-weight: bold;
+    animation: pulse 1.5s infinite;
+}
+
+.stock-out {
+    color: #dc3545;
+    font-weight: bold;
+}
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.6; }
+    100% { opacity: 1; }
+}
+
+.review-section {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+.review-header h3 {
+    font-size: 20px;
+    color: #333;
+}
+
+.review-btn {
+    background-color: #ffa500;
+    color: #ffffff;
+    padding: 10px 20px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 14px;
+    transition: background-color 0.3s;
+}
+
+.review-btn:hover {
+    background-color: #ff8c00;
+}
+
+.no-reviews {
+    text-align: center;
+    padding: 40px;
+    color: #999;
+    font-size: 16px;
+}
+
+.review-item {
+    border-bottom: 1px solid #e0e0e0;
+    padding: 20px 0;
+}
+
+.review-item:last-child {
+    border-bottom: none;
+}
+
+.review-meta {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+
+.review-rating {
+    color: #ffa500;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.review-date {
+    color: #999;
+    font-size: 14px;
+}
+
+.review-author {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.review-comment {
+    color: #333;
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+.bottom-actions {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.buy-btn {
+    background-color: #28a745;
+    color: #ffffff;
+    border: none;
+    padding: 12px 30px;
+    margin-bottom: 10px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 0.05em;
+    min-width: 220px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.buy-btn:hover {
+    background-color: #218838;
+}

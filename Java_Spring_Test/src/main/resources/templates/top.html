@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>TOP画面</title>
+    <link rel="stylesheet" th:href="@{/css/top.css}">
+</head>
+<body>
+
+<div class="top-container">
+
+    <div class="sale-header">
+        セール品
+    </div>
+
+    <div class="sale-items">
+
+        <a th:each="sale, stat : ${saleList}"
+           th:href="@{/product/{id}(id=${sale.product.productId})}"
+           th:class="'item-link ' + (${stat.index == 4} ? 'center-item' : '')">
+
+            <div class="item-card">
+
+                <div class="image-box">
+                    <img th:src="${sale.salesImgPath != null}
+                                 ? @{/images/{img}(img=${sale.salesImgPath})}
+                                 : @{/images/no-image.png}"
+                         alt="商品画像">
+                </div>
+
+            </div>
+        </a>
+
+    </div>
+
+    <div class="category-sale"
+         th:each="entry : ${saleMap}">
+
+        <h2 class="category-title"
+            th:text="${entry.key}">
+            カテゴリー名
+        </h2>
+
+        <div class="sale-items">
+
+            <a th:each="sale : ${entry.value}"
+               th:href="@{/product/{id}(id=${sale.product.productId})}"
+               class="item-link">
+
+                <div class="item-card">
+
+                    <div class="image-box">
+                        <img th:src="${sale.salesImgPath != null}
+                                     ? @{/images/{img}(img=${sale.salesImgPath})}
+                                     : @{/images/no-image.png}"
+                             alt="商品画像">
+                    </div>
+
+                    <p class="item-name"
+                       th:text="${sale.product.productName}">
+                        商品名
+                    </p>
+
+                </div>
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

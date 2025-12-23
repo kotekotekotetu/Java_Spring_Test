@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>商品詳細画面</title>
+    <link rel="stylesheet" th:href="@{/css/product.css}">
+</head>
+<body>
+
+<div class="product-container">
+    <div class="product-image">
+        <img th:src="${product.imgPath != null && !product.imgPath.isEmpty()}
+                     ? @{/images/{img}(img=${product.imgPath})}
+                     : @{/images/no-image.png}"
+             th:alt="${product.productName}">
+    </div>
+
+    <div class="product-info">
+        <p>
+            <span class="label">商品名：</span>
+            <span class="value" th:text="${product.productName}">商品名</span>
+        </p>
+        <p>
+            <span class="label">メーカー名：</span>
+            <span class="value" th:text="${product.company.companyName}">メーカー</span>
+        </p>
+        <p>
+            <span class="label">価格：</span>
+            <span class="value"
+                  th:text="${#numbers.formatInteger(product.price, 0, 'COMMA')} + '円'">
+                1,000円
+            </span>
+        </p>
+        <p>
+            <span class="label">税込価格：</span>
+            <span class="price-large"
+                  th:text="${#numbers.formatInteger(product.includeTax, 0, 'COMMA')} + '円'">
+                1,100円
+            </span>
+        </p>
+        <p>
+            <span class="label">在庫数：</span>
+            <span class="value" th:text="${product.stock}">10</span>
+        </p>
+    </div>
+
+    <div class="purchase-sidebar">
+
+        <div th:if="${product.stock > 0}">
+            <form th:action="@{/cart/add}" method="post">
+                <input type="hidden" name="productId" th:value="${product.productId}">
+
+                <button type="submit" class="cart-btn">カートに入れる</button>
+
+                <div class="quantity-selector">
+                    <label for="quantity">数量：</label>
+                    <select id="quantity" name="quantity">
+                        <option th:each="i : ${#numbers.sequence(1, product.stock)}"
+                                th:value="${i}"
+                                th:text="${i}">
+                        </option>
+                    </select>
+                </div>
+            </form>
+        </div>
+
+        <div th:if="${product.stock == 0}" class="sold-out-area">
+            <p class="sold-out-text">現在この商品は在庫切れです</p>
+            <button class="cart-btn" disabled>カートに入れる</button>
+        </div>
+
+        <div class="sidebar-info">
+            <p>
+                <span class="label">価格：</span>
+                <span th:text="${#numbers.formatInteger(product.price, 0, 'COMMA')} + '円'">
+                    1,000円
+                </span>
+            </p>
+            <p>
+                <span class="label">税込価格：</span>
+                <span th:text="${#numbers.formatInteger(product.includeTax, 0, 'COMMA')} + '円'">
+                    1,100円
+                </span>
+            </p>
+            <p>
+                <span class="label">在庫状況：</span>
+                <span th:class="
+                      ${product.stock == 0 ? 'stock-out' :
+                        product.stock <= 5 ? 'stock-low' : 'stock-status'}"
+                      th:text="
+                      ${product.stock == 0 ? '在庫切れ' :
+                        product.stock <= 5 ? '残りわずか' : '在庫あり'}">
+                </span>
+            </p>
+        </div>
+    </div>
+</div>
+
+<div class="review-section">
+    <div class="review-header">
+        <h3>口コミ</h3>
+        <a th:href="@{/review/{id}(id=${product.productId})}" class="review-btn">
+            口コミ書き込み
+        </a>
+    </div>
+
+    <div th:if="${#lists.isEmpty(reviewList)}" class="no-reviews">
+        <p>口コミはありません</p>
+    </div>
+
+    <div th:each="review : ${reviewList}" class="review-item">
+        <div class="review-meta">
+            <span class="review-rating"
+                  th:text="${'★'.repeat(review.rating)}">★★★★★</span>
+            <span class="review-date"
+                  th:text="${#temporals.format(review.createdAt, 'yyyy年MM月dd日')}">
+                2025年12月20日
+            </span>
+        </div>
+
+        <p class="review-author">
+            投稿者：<span th:text="${review.dummyUserName}">匿名</span>
+        </p>
+
+        <p class="review-comment" th:text="${review.comment}">
+            コメント内容
+        </p>
+    </div>
+</div>
+
+<div class="bottom-actions">
+
+    <form th:if="${product.stock > 0}"
+          th:action="@{/order/single}" method="post">
+        <input type="hidden" th:name="${_csrf.parameterName}"
+                               th:value="${_csrf.token}">
+        <input type="hidden" name="productId"
+                               th:value="${product.productId}">
+        <button type="submit" class="buy-btn">単品購入</button>
+    </form>
+
+    <button th:if="${product.stock == 0}"
+            class="buy-btn" disabled>
+        在庫切れ
+    </button>
+
+</div>
+
+</body>
+</html>

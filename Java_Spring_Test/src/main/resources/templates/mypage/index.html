@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>マイページ</title>
+    <link rel="stylesheet" th:href="@{/css/mypage.css}">
+</head>
+<body>
+
+<div class="mypage-container">
+
+    <div class="profile-card">
+        <div class="info-grid">
+
+            <div class="info-item">
+                <span class="info-label">名前：</span>
+                <span class="info-value" th:text="${user.userName}">山田 太郎</span>
+            </div>
+
+            <div class="info-item">
+                <span class="info-label">ひらがな：</span>
+                <span class="info-value" th:text="${user.userNameKana}">やまだ たろう</span>
+            </div>
+
+            <div class="info-item">
+                <span class="info-label">電話番号：</span>
+                <span class="info-value" th:text="${user.phone}">01-2345-6789</span>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="back-button-container">
+        <a th:href="@{/top}" class="btn-back">TOPへ戻る</a>
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>注文完了</title>
+    <link rel="stylesheet" th:href="@{/css/order-complete.css}">
+</head>
+<body>
+
+<div class="complete-container">
+
+    <div class="completion-message">
+        <div class="completion-icon"></div>
+        <h1 class="completion-title">注文完了</h1>
+    </div>
+
+    <div class="info-section">
+
+        <div class="info-row" th:if="${cartList != null && !cartList.isEmpty()}">
+            <span class="info-label">画像：</span>
+            <span class="info-value">
+                <div class="product-images">
+                    <span th:each="cart : ${cartList}">
+                        <img th:src="${cart.product.imgPath != null && !cart.product.imgPath.isEmpty()}
+                                     ? @{/images/{img}(img=${cart.product.imgPath})}
+                                     : @{/images/no-image.png}"
+                             th:alt="${cart.product.productName}"
+                             class="product-thumbnail">
+                    </span>
+                </div>
+            </span>
+        </div>
+
+        <div class="info-row" th:if="${cartList != null && !cartList.isEmpty()}">
+            <span class="info-label">商品名：</span>
+            <span class="info-value">
+                <span th:each="cart, stat : ${cartList}">
+                    <span th:text="${cart.product.productName}">商品名</span>
+                    <span th:if="${!stat.last}">, </span>
+                </span>
+            </span>
+        </div>
+
+        <div class="info-row" th:if="${cartList != null && !cartList.isEmpty()}">
+            <span class="info-label">数量：</span>
+            <span class="info-value">
+                <span th:each="cart, stat : ${cartList}">
+                    <span th:text="${cart.quantity}">1</span>
+                    <span th:if="${!stat.last}">, </span>
+                </span>
+            </span>
+        </div>
+
+        <div class="info-row" th:if="${totalAmount != null}">
+            <span class="info-label">税込価格：</span>
+            <span class="info-value"
+                  th:text="${#numbers.formatInteger(totalAmount, 0, 'COMMA')} + '円'">
+                0円
+            </span>
+        </div>
+
+        <div class="info-row" th:if="${orderForm != null && orderForm.address != null}">
+            <span class="info-label">住所：</span>
+            <span class="info-value" th:text="${orderForm.address}">東京都渋谷区〇〇1-2-3</span>
+        </div>
+
+        <div class="info-row" th:if="${orderForm != null && orderForm.apartment != null && !orderForm.apartment.isEmpty()}">
+            <span class="info-label">アパート名：</span>
+            <span class="info-value" th:text="${orderForm.apartment}">〇〇マンション 101号室</span>
+        </div>
+
+    </div>
+
+    <div class="total-section" th:if="${totalAmount != null}">
+        <div class="total-row">
+            <span class="total-label">合計金額：</span>
+            <span class="total-value"
+                  th:text="${#numbers.formatInteger(totalAmount, 0, 'COMMA')} + '円'">
+                0円
+            </span>
+        </div>
+    </div>
+
+    <div class="back-to-top">
+        <a th:href="@{/top}" class="btn-top">TOP画面に戻る</a>
+    </div>
+
+</div>
+
+</body>
+</html>

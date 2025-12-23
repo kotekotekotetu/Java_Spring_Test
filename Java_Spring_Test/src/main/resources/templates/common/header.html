@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+<body>
+
+<header class="header">
+    <div class="header-inner">
+
+        <div class="logo">
+            <a th:href="@{/top}">Cytech EC.</a>
+        </div>
+
+        <form th:action="@{/product/list}" method="get" class="search-form">
+
+            <input
+                type="text"
+                name="keyword"
+                class="search-input"
+                placeholder="商品名で検索"
+                th:value="${keyword}"
+            >
+
+            <select
+                name="categoryId"
+                class="search-select"
+            >
+                <option value="">全カテゴリー</option>
+                <option
+                    th:each="category : ${categoryList}"
+                    th:value="${category.categoryId}"
+                    th:text="${category.categoryName}"
+                    th:selected="${category.categoryId == categoryId}"
+                ></option>
+            </select>
+
+            <button type="submit" class="search-button">
+                検索
+            </button>
+
+        </form>
+
+        <div class="header-right">
+            <a th:href="@{/mypage}" class="mypage-btn">マイページ</a>
+
+            <div sec:authorize="isAuthenticated()" class="user-info">
+                <span sec:authentication="name"></span>
+                <a th:href="@{/login}">ログアウト</a>
+            </div>
+        </div>
+
+    </div>
+</header>
+
+</body>
+</html>

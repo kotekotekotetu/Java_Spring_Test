@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>口コミ投稿</title>
+</head>
+<body>
+	
+	<h2>口コミ投稿</h2>
+
+	<form th:action="@{/review/add}" method="post">
+	    <input type="hidden" name="productId" th:value="${productId}">
+
+	    <textarea name="comment" rows="5" required></textarea>
+
+	    <button type="submit">投稿する</button>
+	</form>
+
+
+</body>
+</html>

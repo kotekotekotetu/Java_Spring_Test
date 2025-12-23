@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>購入確認画面</title>
+    <link rel="stylesheet" th:href="@{/css/order-confirm.css}">
+</head>
+<body>
+
+<div class="confirm-container">
+
+    <form th:action="@{/order/submit}" method="post">
+
+        <div class="info-section">
+
+            <div class="info-row">
+                <span class="info-label">名前：</span>
+                <span class="info-value" th:text="${orderForm.name}">山田 太郎</span>
+            </div>
+
+            <div class="info-row">
+                <span class="info-label">住所：</span>
+                <span class="info-value" th:text="${orderForm.address}">東京都渋谷区〇〇1-2-3</span>
+            </div>
+
+            <div class="info-row" th:if="${orderForm.apartment != null && !orderForm.apartment.isEmpty()}">
+                <span class="info-label">アパート名：</span>
+                <span class="info-value" th:text="${orderForm.apartment}">〇〇マンション 101号室</span>
+            </div>
+
+            <div class="info-row" th:if="${cartList != null && !cartList.isEmpty()}">
+                <span class="info-label">商品名：</span>
+                <span class="info-value">
+                    <div th:each="cart, stat : ${cartList}">
+                        <span th:text="${cart.product.productName}">商品名</span>
+                        <span th:if="${!stat.last}">, </span>
+                    </div>
+                </span>
+            </div>
+
+            <div class="info-row" th:if="${cartList != null && !cartList.isEmpty()}">
+                <span class="info-label">個数：</span>
+                <span class="info-value">
+                    <span th:each="cart, stat : ${cartList}">
+                        <span th:text="${cart.quantity}">1</span>
+                        <span th:if="${!stat.last}">, </span>
+                    </span>
+                </span>
+            </div>
+
+        </div>
+
+        <div class="total-section">
+            <div class="total-row">
+                <span class="total-label">合計金額：</span>
+                <span class="total-value"
+                      th:text="${#numbers.formatInteger(totalAmount, 0, 'COMMA')} + '円'">
+                    0円
+                </span>
+            </div>
+        </div>
+
+        <div class="button-area">
+            <a th:href="@{/order/input}" class="btn btn-edit">
+                編集
+            </a>
+            <button type="submit" class="btn btn-submit">
+                購入
+            </button>
+        </div>
+
+        <input type="hidden" name="name" th:value="${orderForm.name}">
+        <input type="hidden" name="address" th:value="${orderForm.address}">
+        <input type="hidden" name="apartment" th:value="${orderForm.apartment}">
+        <input type="hidden" name="cardNumber" th:value="${orderForm.cardNumber}">
+        <input type="hidden" name="expiration" th:value="${orderForm.expiration}">
+
+    </form>
+
+</div>
+
+</body>
+</html>

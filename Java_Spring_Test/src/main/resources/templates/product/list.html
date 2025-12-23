@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>商品一覧</title>
+    <link rel="stylesheet" th:href="@{/css/product-list.css}">
+</head>
+<body>
+
+<div class="search-info" th:if="${keyword != null || categoryId != null}">
+    <div class="search-info-inner">
+        <span class="search-label">検索条件：</span>
+
+        <span th:if="${keyword != null && !keyword.isEmpty()}" class="search-term">
+            <span class="term-label">キーワード:</span>
+            <span class="term-value" th:text="${keyword}">検索ワード</span>
+        </span>
+
+        <span th:if="${categoryId != null && categoryId != ''}" class="search-term">
+            <span class="term-label">カテゴリー:</span>
+            <span class="term-value" th:text="${selectedCategoryName}">カテゴリー名</span>
+        </span>
+
+        <span class="result-count">
+            （<span th:text="${productList.size()}">0</span>件の商品が見つかりました）
+        </span>
+
+        <a th:href="@{/product/list}" class="clear-search">
+            ✕ 検索条件をクリア
+        </a>
+    </div>
+</div>
+
+<div class="product-list-wrapper">
+
+    <div class="no-results" th:if="${productList.isEmpty()}">
+        <p class="no-results-icon">🔍</p>
+        <p class="no-results-text">検索条件に一致する商品が見つかりませんでした</p>
+        <a th:href="@{/product/list}" class="btn-back-to-all">すべての商品を見る</a>
+    </div>
+
+    <div class="product-grid" th:unless="${productList.isEmpty()}">
+
+        <div class="product-card" th:each="product : ${productList}">
+            <a th:href="@{/product/{id}(id=${product.productId})}" class="card-link">
+
+                <div class="image-box">
+                    <img th:src="${product.imgPath != null && !product.imgPath.isEmpty()}
+                                 ? @{/images/{img}(img=${product.imgPath})}
+                                 : @{/images/no-image.png}"
+                         th:alt="${product.productName}">
+                </div>
+
+                <div class="product-info">
+                    <p class="product-name" th:text="${product.productName}">商品名</p>
+                    <p class="company-name" th:text="${product.company.companyName}">メーカー名</p>
+                    <p class="price">
+                        ¥<span th:text="${#numbers.formatInteger(product.price, 0, 'COMMA')}">2000</span>
+                    </p>
+                    <p class="price-tax">
+                        ¥<span th:text="${#numbers.formatInteger(product.includeTax, 0, 'COMMA')}">2200</span>（税込）
+                    </p>
+                </div>
+
+            </a>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
